@@ -10,8 +10,11 @@ package com.github.sd4324530.jtuple;
 public final class Tuple4<A, B, C, D> extends Tuple {
 
     public final A first;
+
     public final B second;
+
     public final C third;
+
     public final D fourth;
 
     private Tuple4(final A first, final B second, final C third, final D fourth) {
@@ -37,7 +40,7 @@ public final class Tuple4<A, B, C, D> extends Tuple {
      * @see Tuples#tuple(Object, Object, Object, Object)
      */
     public static <A, B, C, D> Tuple4<A, B, C, D> with(final A first, final B second, final C third, final D fourth) {
-        return new Tuple4<>(first, second, third, fourth);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,6 +50,6 @@ public final class Tuple4<A, B, C, D> extends Tuple {
      */
     @Override
     public Tuple4<D, C, B, A> reverse() {
-        return new Tuple4<>(this.fourth, this.third, this.second, this.first);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

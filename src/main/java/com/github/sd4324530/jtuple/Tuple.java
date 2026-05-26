@@ -7,7 +7,6 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
-
 import static java.util.Objects.isNull;
 import static java.util.Objects.requireNonNull;
 
@@ -35,7 +34,7 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      * @return 转换得到的列表
      */
     public final List<Object> toList() {
-        return new ArrayList<>(this.valueList);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +43,7 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      * @return 转换得到的数组
      */
     public final Object[] toArray() {
-        return this.valueList.toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +52,7 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      * @return 元组的大小
      */
     public final int size() {
-        return this.valueList.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,7 +64,7 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      */
     @SuppressWarnings("unchecked")
     public final <T> T get(final int pos) {
-        return (T) this.valueList.get(pos);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,17 +74,17 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      * @return 是否包含
      */
     public final boolean contains(final Object value) {
-        return this.valueList.contains(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Iterator<Object> iterator() {
-        return this.valueList.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Spliterator<Object> spliterator() {
-        return this.valueList.spliterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +93,7 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      * @return 流
      */
     public final Stream<Object> stream() {
-        return this.valueList.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,7 +102,7 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      * @return 流
      */
     public final Stream<Object> parallelStream() {
-        return this.valueList.parallelStream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,10 +112,7 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      * @return 出现的次数
      */
     public final long count(Object value) {
-        if (isNull(value))
-            return this.valueList.stream().filter(Objects::isNull).count();
-        else
-            return this.valueList.stream().filter(value::equals).count();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,8 +122,7 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      */
     @Override
     public final void forEach(final Consumer<? super Object> action) {
-        requireNonNull(action, "action is null");
-        this.valueList.forEach(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,9 +131,7 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      * @param action 带序号的迭代函数
      */
     public final void forEachWithIndex(final BiConsumer<Integer, ? super Object> action) {
-        requireNonNull(action, "action is null");
-        for (int i = 0, length = this.valueList.size(); i < length; i++)
-            action.accept(i, this.valueList.get(i));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,31 +142,7 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      * @return 截取得到的元组
      */
     public final Tuple subTuple(final int start, final int end) {
-        if (start < 0 || end < 0)
-            throw new IllegalArgumentException("start, end must >= 0");
-        if (end >= this.valueList.size())
-            throw new IllegalArgumentException("this tuple's size is" + this.valueList.size());
-        int length = end - start + 1;
-        if (length <= 0)
-            throw new IllegalArgumentException("end must >= start");
-
-        if (start == 0 && end == this.valueList.size() - 1)
-            return this;
-
-        switch (length) {
-            case 1:
-                return Tuple1.with(this.valueList.get(start));
-            case 2:
-                return Tuple2.with(this.valueList.get(start), this.valueList.get(end));
-            case 3:
-                return Tuple3.with(this.valueList.get(start), this.valueList.get(start + 1), this.valueList.get(end));
-            case 4:
-                return Tuple4.with(this.valueList.get(start), this.valueList.get(start + 1), this.valueList.get(start + 2), this.valueList.get(end));
-            case 5:
-                return Tuple5.with(this.valueList.get(start), this.valueList.get(start + 1), this.valueList.get(start + 2), this.valueList.get(start + 3), this.valueList.get(end));
-            default:
-                return TupleN.with(this.valueList.subList(start, end));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,26 +152,7 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      * @return 合并后的新元组
      */
     public final Tuple add(final Tuple... tuples) {
-        requireNonNull(tuples, "tuples is null");
-        if (tuples.length == 0)
-            return this;
-        List<Object> temp = this.toList();
-        for (Tuple t : tuples)
-            temp.addAll(t.valueList);
-        switch (temp.size()) {
-            case 1:
-                return Tuple1.with(temp.get(0));
-            case 2:
-                return Tuple2.with(temp.get(0), temp.get(1));
-            case 3:
-                return Tuple3.with(temp.get(0), temp.get(1), temp.get(2));
-            case 4:
-                return Tuple4.with(temp.get(0), temp.get(1), temp.get(2), temp.get(3));
-            case 5:
-                return Tuple5.with(temp.get(0), temp.get(1), temp.get(2), temp.get(3), temp.get(4));
-            default:
-                return TupleN.with(temp.toArray());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -212,10 +162,7 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      * @return 新的元组
      */
     public final Tuple add(final Object... objs) {
-        requireNonNull(objs, "objs is null");
-        if (Arrays.stream(objs).anyMatch(obj -> obj instanceof Tuple))
-            throw new IllegalArgumentException("The parameter of this method cannot be Tuple");
-        return this.add(TupleN.with(objs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,18 +172,7 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      * @return 得到的元组
      */
     public final Tuple repeat(final int times) {
-        if (times < 0)
-            throw new IllegalArgumentException("times must >= 0");
-        if (times == 0)
-            return this;
-        return TupleN.with(IntStream.range(0, times)
-                .mapToObj(i -> this.valueList.toArray())
-                .reduce((a, b) -> {
-                    Object[] temp = new Object[a.length + b.length];
-                    System.arraycopy(a, 0, temp, 0, a.length);
-                    System.arraycopy(b, 0, temp, a.length, b.length);
-                    return temp;
-                }).get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,18 +184,12 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      */
     @Override
     public final boolean equals(final Object obj) {
-        if (isNull(obj))
-            return false;
-        if (obj == this)
-            return true;
-        if (obj instanceof Tuple)
-            return ((Tuple) obj).valueList.equals(this.valueList);
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int hashCode() {
-        return this.valueList.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -269,9 +199,7 @@ public abstract class Tuple implements Iterable<Object>, Serializable {
      */
     @Override
     public final String toString() {
-        return this.valueList.stream()
-                .map(Objects::toString)
-                .collect(Collectors.joining(", ", "(", ")"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

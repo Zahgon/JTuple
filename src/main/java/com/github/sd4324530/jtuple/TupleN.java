@@ -22,9 +22,7 @@ public final class TupleN extends Tuple {
      */
     @Override
     public TupleN reverse() {
-        final Object[] array = new Object[this.size()];
-        this.forEachWithIndex((index, obj) -> array[array.length - 1 - index] = obj);
-        return new TupleN(array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -35,7 +33,6 @@ public final class TupleN extends Tuple {
      * @see Tuples#tuple(Object...)
      */
     public static TupleN with(final Object... args) {
-        requireNonNull(args, "args is null");
-        return new TupleN(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

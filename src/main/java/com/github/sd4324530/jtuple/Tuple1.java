@@ -25,7 +25,7 @@ public final class Tuple1<A> extends Tuple {
      * @see Tuples#tuple(Object)
      */
     public static <A> Tuple1<A> with(final A first) {
-        return new Tuple1<>(first);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -35,6 +35,6 @@ public final class Tuple1<A> extends Tuple {
      */
     @Override
     public Tuple1<A> reverse() {
-        return new Tuple1<>(this.first);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

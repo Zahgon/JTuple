@@ -3,7 +3,6 @@ package com.github.sd4324530.jtuple;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
-
 import static java.util.Objects.isNull;
 import static java.util.Objects.requireNonNull;
 
@@ -23,7 +22,7 @@ public final class Tuples {
      * @return Tuple0
      */
     public static Tuple0 tuple() {
-        return Tuple0.with();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -34,7 +33,7 @@ public final class Tuples {
      * @return Tuple1
      */
     public static <A> Tuple1<A> tuple(final A first) {
-        return Tuple1.with(first);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,7 +46,7 @@ public final class Tuples {
      * @return Tuple2
      */
     public static <A, B> Tuple2<A, B> tuple(final A first, final B second) {
-        return Tuple2.with(first, second);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +61,7 @@ public final class Tuples {
      * @return Tuple3
      */
     public static <A, B, C> Tuple3<A, B, C> tuple(final A first, final B second, final C third) {
-        return Tuple3.with(first, second, third);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +78,7 @@ public final class Tuples {
      * @return Tuple4
      */
     public static <A, B, C, D> Tuple4<A, B, C, D> tuple(final A first, final B second, final C third, final D fourth) {
-        return Tuple4.with(first, second, third, fourth);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +97,7 @@ public final class Tuples {
      * @return Tuple5
      */
     public static <A, B, C, D, E> Tuple5<A, B, C, D, E> tuple(final A first, final B second, final C third, final D fourth, final E fifth) {
-        return Tuple5.with(first, second, third, fourth, fifth);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,30 +119,7 @@ public final class Tuples {
      * @return 返回的元组
      */
     public static Tuple tuple(final Object... args) {
-        final Tuple tuple;
-        switch (args.length) {
-            case 0:
-                tuple = Tuple0.with();
-                break;
-            case 1:
-                tuple = Tuple1.with(args[0]);
-                break;
-            case 2:
-                tuple = Tuple2.with(args[0], args[1]);
-                break;
-            case 3:
-                tuple = Tuple3.with(args[0], args[1], args[2]);
-                break;
-            case 4:
-                tuple = Tuple4.with(args[0], args[1], args[2], args[3]);
-                break;
-            case 5:
-                tuple = Tuple5.with(args[0], args[1], args[2], args[3], args[4]);
-                break;
-            default:
-                tuple = TupleN.with(args);
-        }
-        return tuple;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,30 +129,7 @@ public final class Tuples {
      * @return 返回的元组，根据列表的长度，返回对应的元组类型
      */
     public static Tuple tuple(final List<?> list) {
-        final Tuple tuple;
-        switch (list.size()) {
-            case 0:
-                tuple = Tuple0.with();
-                break;
-            case 1:
-                tuple = Tuple1.with(list.get(0));
-                break;
-            case 2:
-                tuple = Tuple2.with(list.get(0), list.get(1));
-                break;
-            case 3:
-                tuple = Tuple3.with(list.get(0), list.get(1), list.get(2));
-                break;
-            case 4:
-                tuple = Tuple4.with(list.get(0), list.get(1), list.get(2), list.get(3));
-                break;
-            case 5:
-                tuple = Tuple5.with(list.get(0), list.get(1), list.get(2), list.get(3), list.get(4));
-                break;
-            default:
-                tuple = TupleN.with(list.toArray());
-        }
-        return tuple;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,13 +154,7 @@ public final class Tuples {
      * @param <T>        需要排序的数据类型
      */
     public static <T> void sort(final List<? extends Tuple> list, final int index, final Comparator<T> comparator) {
-        requireNonNull(list, "list is null");
-        if (list.size() < 2)
-            return;
-        requireNonNull(comparator, "comparator is null");
-        if (index < 0)
-            throw new IllegalArgumentException("index must >= 0");
-        list.sort(Comparator.comparing(t -> t.get(index), comparator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,12 +179,6 @@ public final class Tuples {
      * @param <T>        需要排序的数据类型
      */
     public static <T> void sort(final Tuple[] array, final int index, final Comparator<T> comparator) {
-        requireNonNull(array, "array is null");
-        if (array.length < 2)
-            return;
-        requireNonNull(comparator, "comparator is null");
-        if (index < 0)
-            throw new IllegalArgumentException("index must >= 0");
-        Arrays.sort(array, Comparator.comparing(t -> (T) t.get(index), comparator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

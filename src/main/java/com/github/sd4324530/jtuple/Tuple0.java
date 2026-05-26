@@ -7,8 +7,9 @@ package com.github.sd4324530.jtuple;
  */
 public final class Tuple0 extends Tuple {
 
-    private static final Object[] EMPTY    = new Object[]{};
-    private static final Tuple0   INSTANCE = new Tuple0();
+    private static final Object[] EMPTY = new Object[] {};
+
+    private static final Tuple0 INSTANCE = new Tuple0();
 
     private Tuple0() {
         super(EMPTY);
@@ -21,7 +22,7 @@ public final class Tuple0 extends Tuple {
      */
     @Override
     public Tuple0 reverse() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -31,6 +32,6 @@ public final class Tuple0 extends Tuple {
      * @see Tuples#tuple()
      */
     public static Tuple0 with() {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
